@@ -4,6 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import AppliedVisaCard from "./AppliedVisaCard";
 import { AuthContext } from "../../Provider/AuthProvider";
+import authFetch from "../../Firebase/authFetch";
 
 const ViewMyApplication = () => {
   const { user } = useContext(AuthContext);
@@ -17,8 +18,8 @@ const ViewMyApplication = () => {
     if (user?.email) {
       try {
         setLoading(true);
-        const response = await fetch(
-          `https://visa-hub-master.vercel.app/applyVisa?email=${user.email}`
+        const response = await authFetch(
+          `https://visa-hub-master.vercel.app/applyVisa`
         );
         if (!response.ok) {
           throw new Error("Failed to fetch visa data.");

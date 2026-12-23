@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Navbar from "./Navbar";
 import Header from "./Header";
 import Footer from "./Footer";
+import authFetch from "../../Firebase/authFetch";
 
 const UpdateVisa = () => {
   const visa = useLoaderData() || {};
@@ -47,7 +48,7 @@ const UpdateVisa = () => {
       requiredDocuments: formData.requiredDocuments.split(","),
     };
 
-    fetch(`https://visa-hub-master.vercel.app/allVisa/${visa._id}`, {
+    authFetch(`https://visa-hub-master.vercel.app/allVisa/${visa._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

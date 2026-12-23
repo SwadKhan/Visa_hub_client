@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import Navbar from "./Navbar";
 import Header from "./Header";
 import Footer from "./Footer";
+import authFetch from "../../Firebase/authFetch";
 
 const VisaDetails = () => {
   const { id } = useParams();
@@ -68,7 +69,7 @@ const VisaDetails = () => {
 
     // Sending the data to the backend
 
-    const response = await fetch(
+    const response = await authFetch(
       "https://visa-hub-master.vercel.app/applyVisa",
       {
         method: "POST",

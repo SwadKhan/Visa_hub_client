@@ -4,6 +4,7 @@ import { AuthContext } from "../../Provider/AuthProvider";
 import Header from "./Header";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import authFetch from "../../Firebase/authFetch";
 
 const AddVisa = () => {
   const { user } = useContext(AuthContext);
@@ -54,7 +55,7 @@ const AddVisa = () => {
       createdAt: new Date().toISOString(), // Add current timestamp
     };
 
-    fetch("https://visa-hub-master.vercel.app/addVisa", {
+    authFetch("https://visa-hub-master.vercel.app/addVisa", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

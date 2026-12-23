@@ -6,6 +6,7 @@ import Navbar from "./Navbar";
 import Header from "./Header";
 import Footer from "./Footer";
 import { AuthContext } from "../../Provider/AuthProvider";
+import authFetch from "../../Firebase/authFetch";
 
 const MyAddedVisa = () => {
   const { user } = useContext(AuthContext);
@@ -14,8 +15,8 @@ const MyAddedVisa = () => {
   const fetchUserVisas = async () => {
     if (user?.email) {
       try {
-        const response = await fetch(
-          `https://visa-hub-master.vercel.app/myAddedVisa?email=${user.email}`
+        const response = await authFetch(
+          `https://visa-hub-master.vercel.app/myAddedVisa`
         );
         const data = await response.json();
         setLoadedVisas(data);

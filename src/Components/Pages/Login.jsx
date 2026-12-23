@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { FaGoogle } from "react-icons/fa";
+import authFetch from "../../Firebase/authFetch";
 
 const Login = () => {
   const provider = new GoogleAuthProvider();
@@ -22,7 +23,7 @@ const Login = () => {
         const lastSignInTime = result?.user?.metadata?.lastSignInTime;
         const logInInfo = { email, lastSignInTime };
 
-        fetch(`https://visa-hub-master.vercel.app/users`, {
+        authFetch(`https://visa-hub-master.vercel.app/users`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",

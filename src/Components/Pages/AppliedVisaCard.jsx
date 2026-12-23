@@ -1,5 +1,6 @@
 import React from "react";
 import Swal from "sweetalert2";
+import authFetch from "../../Firebase/authFetch";
 
 const AppliedVisaCard = ({ visa, loadedVisas, setLoadedVisas }) => {
   const {
@@ -27,7 +28,7 @@ const AppliedVisaCard = ({ visa, loadedVisas, setLoadedVisas }) => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://visa-hub-master.vercel.app/applyVisa/${_id}`, {
+        authFetch(`https://visa-hub-master.vercel.app/applyVisa/${_id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

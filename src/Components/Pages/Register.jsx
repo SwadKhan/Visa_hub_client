@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../Provider/AuthProvider";
+import authFetch from "../../Firebase/authFetch";
 
 const Register = () => {
   const { createNewUser, setUser, updateUserProfile } = useContext(AuthContext);
@@ -21,7 +22,7 @@ const Register = () => {
       .then((result) => {
         const newUser = { name, email, photo };
         //save new user info in the database
-        fetch("https://visa-hub-master.vercel.app/users", {
+        authFetch("https://visa-hub-master.vercel.app/users", {
           method: "POST",
           headers: {
             "content-type": "application/json",
